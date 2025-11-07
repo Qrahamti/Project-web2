@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Battle.net Login</title>
+    <link rel="icon" href="./src/svg/battle.svg" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="./src/css/output.css" />
+
+    <style>
+      :root {
+        --bn-bg: #0b0d12;
+        --bn-accent: #00aeff;
+        --bn-muted: #9ca3af;
+      }
+    </style>
+    <style>
+      /* Mobile: center card and internal content */
+      @media (max-width: 767px) {
+        .max-w-md {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        /* Center everything inside the main card */
+        .max-w-md .p-8 {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
+        /* Ensure logo/image blocks are centered */
+        .max-w-md img {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        /* Center left-aligned helpers like 'Forgot email?' */
+        .max-w-md .justify-start {
+          justify-content: center !important;
+        }
+
+        /* Stack any two-column footer areas vertically and center */
+        footer .flex.sm\:flex-row {
+          flex-direction: column !important;
+          align-items: center !important;
+          text-align: center !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    class="antialiased min-h-screen flex flex-col items-center justify-center bg-[#0b0d12]"
+  >
+    <div class="w-full max-w-md mx-4 bg-[#0b0d12]">
+      <!-- CARD -->
+      <div class="bg-[#0b0d12]">
+        <div
+          class="absolute -top-20 -left-20 w-72 h-72 pointer-events-none"
+        ></div>
+
+        <div class="p-8 sm:p-10">
+          <!-- LOGO -->
+          <a class="flex items-center justify-center" href="./index.html">
+            <img
+              src="./src/svg/battlenet.svg"
+              alt=""
+              class="w-96 sm:w-60 object-contain"
+          /></a>
+
+          <!-- TITLE -->
+          <h1
+            class="text-white text-2xl sm:text-3xl text-center mt-6 font-bold"
+          >
+            Log in
+          </h1>
+
+          <!-- SUBTITLE -->
+          <p class="text-center text-sm text-gray-400 mt-5">
+            New to Battle.net?
+            <a
+              href="#"
+              class="text-(--bn-accent) underline hover:text-cyan-500 font-medium"
+              >Sign up</a
+            >
+          </p>
+
+          <!-- FORM -->
+          <form class="mt-6 space-y-4" onsubmit="event.preventDefault()">
+            <!-- EMAIL INPUT -->
+            <div>
+              <label for="email" class="sr-only">Email</label>
+              <input
+                id="email"
+                type="email"
+                placeholder="Email or Phone"
+                required
+                class="w-full outline-1 outline-cyan-600 bg-[#202532] border border-gray-700 placeholder-gray-400 hover:outline-1 hover:outline-[#a6def0] text-white rounded-[3px] px-4 py-3 focus:outline-none focus:ring-2 focus:ring-(--bn-accent) transition"
+              />
+            </div>
+
+            <!-- FORGOT EMAIL -->
+            <div class="flex justify-start font-bold">
+              <a href="#" class="text-xs text-(--bn-accent) hover:text-cyan-500"
+                >Forgot email?</a
+              >
+            </div>
+
+            <!-- CONTINUE BUTTON -->
+            <div>
+              <button
+                type="submit"
+                class="w-full bg-[#156a87] text-white font-semibold rounded-[3px] py-3 hover:outline-1 hover:outline-[#6ed2f4] transition-shadow shadow-[0_8px_24px_rgba(0,174,255,0.12)]"
+              >
+                Continue
+              </button>
+            </div>
+
+            <!-- PRIVACY -->
+            <p class="text-[16px] text-gray-500 text-center">
+              By continuing, you acknowledge our
+              <a href="#" class="text-gray-300 hover:underline"
+                >Privacy Policy</a
+              >.
+            </p>
+          </form>
+
+          <!-- OR SEPARATOR -->
+          <div class="flex items-center my-4">
+            <div class="flex-1 h-px bg-gray-700"></div>
+            <div class="px-3 text-xs text-gray-400">Or</div>
+            <div class="flex-1 h-px bg-gray-700"></div>
+          </div>
+
+          <!-- SOCIAL BUTTONS -->
+          <div class="flex gap-2 justify-center flex-nowrap overflow-x-auto">
+            <!-- Google -->
+            <button
+              aria-label="Continue with PlayStation"
+              class="flex items-center gap-2 rounded-lg px-4 py-2 hover:bg-gray-800 transition"
+            >
+              <img
+                src="./src/svg/google.svg"
+                alt="k"
+                class="w-12 h-12 rounded-lg"
+              />
+              <span class="text-sm text-gray-200 rounded-lg"></span>
+            </button>
+
+            <!-- Facebook -->
+            <button
+              aria-label="Continue with Facebook"
+              class="flex items-center gap-2 rounded-lg px-4 py-2 hover:bg-gray-800 transition"
+            >
+              <img
+                src="./src/svg/facebok.svg"
+                alt="Facebook"
+                class="w-12 h-12 rounded-lg"
+              />
+              <span class="text-sm text-gray-200"></span>
+            </button>
+
+            <!-- PlayStation -->
+            <button
+              aria-label="Continue with PlayStation"
+              class="flex items-center gap-2 rounded-lg px-4 py-2 hover:bg-gray-800 transition"
+            >
+              <img
+                src="./src/svg/playstion.svg"
+                alt="k"
+                class="w-12 h-12 rounded-lg"
+              />
+              <span class="text-sm text-gray-200"></span>
+            </button>
+          </div>
+          <div class="flex gap-2 justify-center flex-nowrap overflow-x-auto">
+            <!-- Xbox -->
+            <button
+              aria-label="Continue with PlayStation"
+              class="flex items-center gap-2 rounded-lg px-4 py-2 hover:bg-gray-800 transition"
+            >
+              <img
+                src="./src/svg/xbox.svg"
+                alt="k"
+                class="w-12 h-12 rounded-lg"
+              />
+              <span class="text-sm text-gray-200"></span>
+            </button>
+            <!-- steam -->
+            <button
+              aria-label="Continue with PlayStation"
+              class="flex items-center gap-2 rounded-lg px-4 py-2 hover:bg-gray-800 transition"
+            >
+              <img
+                src="./src/svg/steam.svg"
+                alt="k"
+                class="w-12 h-12 rounded-lg"
+              />
+              <span class="text-sm text-gray-200"></span>
+            </button>
+            <!-- nintendo -->
+            <button
+              aria-label="Continue with PlayStation"
+              class="flex items-center gap-2 rounded-lg px-4 py-2 hover:bg-gray-800 transition"
+            >
+              <img
+                src="./src/svg/nintendo.svg"
+                alt="k"
+                class="w-12 h-12 rounded-lg"
+              />
+              <span class="text-sm text-gray-200"></span>
+            </button>
+            <!-- nintendo -->
+            <button
+              aria-label="Continue with PlayStation"
+              class="flex items-center gap-2 rounded-lg px-4 py-2 hover:bg-gray-800 transition"
+            >
+              <img
+                src="./src/svg/apple.svg"
+                alt="k"
+                class="w-12 h-12 rounded-lg"
+              />
+              <span class="text-sm text-gray-200"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- فوتر -->
+    <footer
+      class="w-full h-100 bg-[#0b0d12] text-gray-300 px-6 sm:px-12 py-8 font-[Blizzard]"
+    >
+      <!-- Top Links + Language -->
+      <div
+        class="flex flex-col sm:flex-row sm:justify-between items-center sm:items-center gap-4 mb-4"
+      >
+  <div class="flex flex-wrap gap-4 text-sm font-semibold justify-center sm:justify-start">
+          <a
+            href="#"
+            class="rounded-sm p-4 hover:bg-[#2b2b2b] hover:text-white transition"
+            >Careers</a
+          >
+          <a
+            href="./about.html"
+            class="rounded-sm p-4 hover:bg-[#2b2b2b] hover:text-white transition"
+            >About</a
+          >
+          <a
+            href="#"
+            class="rounded-sm p-4 hover:bg-[#2b2b2b] hover:text-white transition"
+            >Support</a
+          >
+          <a
+            href="#"
+            class="rounded-sm p-4 hover:bg-[#2b2b2b] hover:text-white transition"
+            >Contact Us</a
+          >
+          <a
+            href="#"
+            class="rounded-sm p-4 hover:bg-[#2b2b2b] hover:text-white transition"
+            >Press</a
+          >
+          <a
+            href="#"
+            class="rounded-sm p-4 hover:bg-[#2b2b2b] hover:text-white transition"
+            >API</a
+          >
+        </div>
+        <!-- Language Selector -->
+        <div>
+          <select
+            class="bg-[#0b0d12] text-gray-300 border border-gray-600 rounded px-2 py-1 text-sm"
+          >
+            <option>English (US)</option>
+            <option>Español</option>
+            <option>Français</option>
+            <option>Deutsch</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Thin Divider -->
+      <div class="border-t border-gray-700 mb-4"></div>
+
+      <!-- Bottom Row: Icons + Copy -->
+      <div
+        class="flex flex-col sm:flex-row items-center justify-between text-gray-400 text-xs gap-4 sm:gap-0"
+      >
+        <!-- Left Icon -->
+        <div class="flex items-center gap-2">
+          <a href="./index.html">
+            <img
+              src="./src/svg/battlenet.svg"
+              alt="Left Icon"
+              class="w-50 mt-8"
+          /></a>
+        </div>
+
+        <!-- Center Text -->
+        <div class="text-center sm:text-center">
+          <p>©2025 Blizzard Entertainment, Inc.</p>
+          <p>
+            All
+            <span class="hover:text-amber-50 underline">trademarks</span>
+            referenced herein are the properties of their respective owners.
+          </p>
+        </div>
+
+        <!-- Right Social Icons -->
+        <div class="flex items-center gap-4">
+          <a href="#"
+            ><img
+              src="./src/svg/twiter.svg"
+              alt="Telegram"
+              class="w-8 bg-stone-800 rounded-full hover:bg-stone-700"
+          /></a>
+          <a href="#"
+            ><img
+              src="./src/svg/facebook.svg"
+              alt="Instagram"
+              class="w-8 bg-stone-800 rounded-full hover:bg-stone-700"
+          /></a>
+          <a href="#"
+            ><img
+              src="./src/svg/insta.svg"
+              alt=""
+              class="w-8 bg-stone-800 rounded-full hover:bg-stone-700"
+          /></a>
+        </div>
+      </div>
+      <div
+        class="flex flex-col sm:flex-row sm:justify-center items-center sm:items-center gap-4 mb-4"
+      >
+        <div class="flex flex-wrap gap-4 text-sm">
+          <a href="#" class="hover:text-white transition">Privecy</a>
+          <a href="#" class="hover:text-white transition">Legal</a>
+          <a href="#" class="hover:text-white transition">Terms</a>
+          <a href="#" class="hover:text-white transition">Cookie Policy</a>
+          <a href="#" class="hover:text-white transition">Cookie Setting</a>
+        </div>
+      </div>
+      <div class="w-20 flex items-center justify-center mt-14 gap-4 mx-auto sm:mx-0">
+        <img src="./src/image/1.1.png" alt="" />
+        <img src="./src/image/2.2.png" alt="" />
+      </div>
+    </footer>
+
+    <!-- فوتر -->
+  </body>
+</html>

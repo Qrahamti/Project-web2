@@ -1,0 +1,3138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | Battle.net</title>
+
+    <link rel="stylesheet" href="./src/css/output.css" />
+    <link rel="stylesheet" href="./src/css/main.css" />
+    <link rel="stylesheet" href="./node_modules/swiper/swiper-bundle.min.css" />
+<link rel="icon" href="./src/svg/battle.svg" type="image/svg+xml">
+
+    <style>
+      /* Swiper pagination styling */
+      .swiper-pagination-bullet {
+        width: 40px !important;
+        height: 4px !important;
+        background-color: rgb(37, 98, 159) !important;
+        opacity: 1;
+        margin: 0 4px !important;
+        border-radius: 2px !important;
+      }
+
+      .swiper-pagination-bullet-active {
+        background-color: orange;
+      }
+
+      /* Helper class: center only selected overlay images on small screens */
+      @media (max-width: 767px) {
+        .overlay-center-mobile {
+          left: 50% !important;
+          transform: translateX(-50%) !important;
+          max-width: 85% !important;
+          height: auto !important;
+        }
+
+        /* Ensure main slide images keep their focal point centered */
+        .swiper-slide > img.object-cover,
+        .swiper-slide > img.object-center {
+          object-position: center center !important;
+        }
+        /* Increase tappable height for hamburger submenu child links */
+        #mobile-menu ul ul li a {
+          padding-top: 0.5rem !important; /* ~8px -> slightly larger */
+          padding-bottom: 0.5rem !important;
+          min-height: 44px !important; /* ensure comfortable tap target */
+        }
+        /* Show a vertical scrollbar only when a submenu is opened (not hidden) */
+        #mobile-menu ul ul:not(.hidden) {
+          max-height: 42vh; /* limit height so long lists scroll */
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+          padding-right: 0.5rem; /* avoid content under scrollbar */
+        }
+
+        /* Subtle scrollbar styling for WebKit */
+        #mobile-menu ul ul:not(.hidden)::-webkit-scrollbar {
+          width: 7px;
+        }
+        #mobile-menu ul ul:not(.hidden)::-webkit-scrollbar-thumb {
+          background: rgba(255,255,255,0.12);
+          border-radius: 6px;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#15171e] text-white p-3.5 min-h-[4000px]">
+    <!-- Mobile header: hamburger left, account icon right -->
+    <header class="flex items-center justify-between p-3 md:hidden">
+      <button
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="focus:outline-none"
+        aria-label="Open menu"
+      >
+        <!-- همبرگر آیکون -->
+        <svg
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M4 6h16M4 12h16M4 18h16"
+          ></path>
+        </svg>
+      </button>
+
+      <!-- لوگو  نمایش داده شود -->
+      <img src="./src/svg/battlenet.svg" alt="Logo" class="w-24" />
+
+      <!-- آیکون اکانت سمت راست -->
+      <button id="account-btn" class="focus:outline-none" aria-label="Account">
+        <svg
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M5.121 17.804A10.05 10.05 0 0112 15c2.21 0 4.243.72 5.879 1.804M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+          ></path>
+        </svg>
+      </button>
+    </header>
+
+  <!-- Mobile account panel (appears when tapping the account icon on small screens) -->
+  <!-- Styled to match the hamburger menu: fixed full-height overlay, 90vw width, same bg/padding/rounding -->
+  <div id="mobile-account-panel" class="hidden md:hidden bg-[#1f1f23] p-4 pt-14 rounded-md w-[90vw] fixed right-0 top-0 h-full z-50">
+      <!-- Close button (top-right) for the account panel, mirrors mobile menu close -->
+      <button
+        id="mobile-account-close"
+        aria-label="Close account panel"
+        class="absolute top-0 right-0 z-60 text-white text-3xl w-12 h-12 flex items-center justify-center hover:bg-stone-700 focus:outline-none"
+        style="line-height:1"
+      >&times;</button>
+      <button class="py-3 bg-[#1763a5] hover:bg-[#2774b8] w-[320px] h-[50px] items-center justify-center rounded-md flex gap-1.5 transition-colors duration-300 ml-4 p-2">
+        Log in
+      </button>
+      <div class="py-3 hover:bg-[#2b2b2b] h-[60px] rounded-md flex gap-1.5 items-center pl-4 m-2">
+        <img class="w-5" src alt="" />
+        Account Setting
+      </div>
+      <div class="py-3 hover:bg-[#2b2b2b] h-[60px] rounded-md flex gap-1.5 items-center pl-4 m-2">
+        <img class="w-5" src alt="" />
+        Wish list
+      </div>
+      <div class="py-3 hover:bg-[#2b2b2b] h-[60px] rounded-md flex gap-1.5 items-center pl-4 m-2">
+        <img class="w-5" src alt="" />
+        Redeem Code
+      </div>
+      <div class="py-3 hover:bg-[#2b2b2b] h-[60px] rounded-md flex gap-1.5 items-center pl-4 m-2">
+        <img class="w-5" src alt="" />
+        Change battle tag
+      </div>
+      <div class="py-3 w-[350px] bg-stone-700 hover:bg-[#2b2b2b] h-[60px] pl-4 p-2 flex gap-1.5 items-center">
+        <img class="w-5" src="./src/svg/createaccount.svg" alt="" />
+        Create Account
+      </div>
+    </div>
+
+  <!-- Mobile menu (hidden by default, toggled by #mobile-menu-btn) -->
+  <nav id="mobile-menu" class="hidden bg-[#1f1f23] p-4 pt-14 rounded-md w-[90vw] fixed left-0 top-0 h-full z-50 md:hidden">
+    <!-- Close (×) button shown above other menu content in top-left (top:0 left:0) -->
+    <button
+      id="mobile-menu-close"
+      aria-label="Close menu"
+      class="absolute top-0 left-0 z-60 text-white text-3xl w-12 h-12 flex items-center justify-center hover:bg-stone-700 focus:outline-none"
+      style="line-height:1"
+    >
+      &times;
+    </button>
+  <!-- Mobile search (mirrors desktop search) -->
+  <div id="mobile-menu-search" class="mb-4">
+            <label for="mobile-search" class="sr-only">Search</label>
+            <div class="relative">
+              <img
+                class="w-6 absolute left-3 top-2.5"
+                src="./src/svg/search.svg"
+                alt="search"
+              />
+              <input
+                id="mobile-search"
+                type="search"
+                placeholder="Search..."
+                class="w-full bg-[#2b2b2b] text-white h-11 rounded pl-12 pr-3 outline-none placeholder-gray-400"
+              />
+            </div>
+      </div>
+
+      <!-- Mobile categories (simplified from desktop categories) -->
+      <div class="md:hidden mb-4">
+        
+        <ul class="flex flex-col gap-2 text-white">
+          <li>
+            <div class="w-full">
+                <div
+                  class="w-full text-left flex items-center gap-3 px-3 py-2 rounded hover:bg-stone-700 mobile-cat-toggle cursor-pointer"
+                  role="button"
+                  tabindex="0"
+                  aria-expanded="false"
+                >
+                  
+                  <span>Warcraft</span>
+                  <img class="ml-auto w-3" src="./src/svg/downarrow.svg" alt="expand" />
+                </div>
+                <ul class="ml-6 mt-2 text-gray-300 space-y-1 hidden">
+                <li >
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/warcraft/wwarcrft.svg"
+                      alt="World of Warcraft"
+                    />
+                    World of Warcraft
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/warcraft/wwcraftc.svg"
+                      alt="WoW Classic"
+                    />
+                    World of Warcraft Classic
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/warcraft/rumble.svg"
+                      alt="Warcraft Rumble"
+                    />
+                    Warcraft Rumble
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/warcraft/wcrft.svg"
+                      alt="Warcraft"
+                    />
+                    Warcraft
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li>
+            <div class="w-full">
+              <div
+                class="w-full text-left flex items-center gap-3 px-3 py-2 rounded hover:bg-stone-700 mobile-cat-toggle cursor-pointer"
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+                aria-controls="diablo-sublist"
+              >
+                
+                <span>Diablo</span>
+                <img class="ml-auto w-3" src="./src/svg/downarrow.svg" alt="expand" />
+              </div>
+              <ul id="diablo-sublist" class="ml-6 mt-2 text-gray-300 space-y-1 hidden">
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/diablo/diablo.svg"
+                      alt="Diablo IV"
+                    />
+                    Diablo IV
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/diablo/diablo2.svg"
+                      alt="Diablo Immortal"
+                    />
+                    Diablo Immortal
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/diablo/diablo3.svg"
+                      alt="Diablo III"
+                    />
+                    Diablo III
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/diablo/diablo4.svg"
+                      alt="Diablo II: Resurrected"
+                    />
+                    Diablo II: Resurrected
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5 h-10"
+                      src="./src/svg/diablo/diablo5.svg"
+                      alt="Diablo"
+                    />
+                    Diablo
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li>
+            <div class="w-full">
+              <div
+                class="w-full text-left flex items-center gap-3 px-3 py-2 rounded hover:bg-stone-700 mobile-cat-toggle cursor-pointer"
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+              >
+                
+                <span>Overwatch</span>
+                <img class="ml-auto w-3" src="./src/svg/downarrow.svg" alt="expand" />
+              </div>
+              <ul class="ml-6 mt-2 text-gray-300 space-y-1 hidden">
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/overwatch/overwat.svg"
+                      alt="Overwatch 2"
+                    />
+                    Overwatch 2
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li>
+            <div class="w-full">
+              <div
+                class="w-full text-left flex items-center gap-3 px-3 py-2 rounded hover:bg-stone-700 mobile-cat-toggle cursor-pointer"
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+              >
+                
+                <span>Hearthstone</span>
+                <img class="ml-auto w-3" src="./src/svg/downarrow.svg" alt="expand" />
+              </div>
+              <ul class="ml-6 mt-2 text-gray-300 space-y-1 hidden">
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/hearts/heart.svg"
+                      alt="Hearthstone"
+                    />
+                    Hearthstone
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li>
+            <div class="w-full">
+              <div
+                class="w-full text-left flex items-center gap-3 px-3 py-2 rounded hover:bg-stone-700 mobile-cat-toggle cursor-pointer"
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+              >
+                
+                <span>Starcraft</span>
+                <img class="ml-auto w-3" src="./src/svg/downarrow.svg" alt="expand" />
+              </div>
+              <ul class="ml-6 mt-2 text-gray-300 space-y-1 hidden">
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/starcraft/starcraft2.svg"
+                      alt="StarCraft II"
+                    />
+                    StarCraft II
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/starcraft/starcraft.svg"
+                      alt="StarCraft"
+                    />
+                    StarCraft
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li>
+            <div class="w-full">
+              <div
+                class="w-full text-left flex items-center gap-3 px-3 py-2 rounded hover:bg-stone-700 mobile-cat-toggle cursor-pointer"
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+              >
+                
+                <span>Call of Duty</span>
+                <img class="ml-auto w-3" src="./src/svg/downarrow.svg" alt="expand" />
+              </div>
+              <ul class="ml-6 mt-2 text-gray-300 space-y-1 hidden">
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/call_of_duty/bops7.svg"
+                      alt="Black Ops 7"
+                    />
+                    Black Ops 7
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/call_of_duty/bops6.svg"
+                      alt="Black Ops 6"
+                    />
+                    Black Ops 6
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/call_of_duty/warzone.svg"
+                      alt="Warzone"
+                    />
+                    Warzone
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/call_of_duty/wfare3.svg"
+                      alt="Modern Warfare III"
+                    />
+                    Modern Warfare III
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/call_of_duty/wfare2.svg"
+                      alt="Modern Warfare II"
+                    />
+                    Modern Warfare II
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/call_of_duty/vaguard.svg"
+                      alt="Vanguard"
+                    />
+                    Vanguard
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/call_of_duty/bopscold.svg"
+                      alt="Black Ops Cold War"
+                    />
+                    Black Ops Cold War
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/call_of_duty/modernwfare2.svg"
+                      alt="Modern Warfare 2 Campaign Remastered"
+                    />
+                    Modern Warfare 2 Campaign Remastered
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/call_of_duty/bops4.svg"
+                      alt="Black Ops 4"
+                    />
+                    Black Ops 4
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      class="w-5"
+                      src="./src/svg/call_of_duty/modernwar.svg"
+                      alt="Modern Warfare"
+                    />
+                    Modern Warfare
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li>
+            <div class="w-full">
+              <div
+                class="w-full text-left flex items-center gap-3 px-3 py-2 rounded hover:bg-stone-700 mobile-cat-toggle cursor-pointer"
+                role="button"
+                tabindex="0"
+                aria-expanded="false"
+              >
+                
+                <span>More</span>
+                <img class="ml-auto w-3" src="./src/svg/downarrow.svg" alt="expand" />
+              </div>
+              <ul class="ml-6 mt-2 text-gray-300 space-y-1 hidden">
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      src="./src/svg/more/avowed.svg"
+                      alt="Avowed"
+                      class="w-5"
+                    />
+                    Avowed
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      src="./src/svg/more/blizard.svg"
+                      alt="Blizzard Arcade Collection"
+                      class="w-5"
+                    />
+                    Blizzard Arcade Collection
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      src="./src/svg/more/crash.svg"
+                      alt="Crash Bandicoot 4"
+                      class="w-5"
+                    />
+                    Crash Bandicoot 4
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      src="./src/svg/more/doom.svg"
+                      alt="DOOM: The Dark Ages"
+                      class="w-5"
+                    />
+                    DOOM: The Dark Ages
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      src="./src/svg/more/heroes.svg"
+                      alt="Heroes of the Storm"
+                      class="w-5"
+                    />
+                    Heroes of the Storm
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      src="./src/svg/more/seaofthieves.svg"
+                      alt="Sea of Thieves"
+                      class="w-5"
+                    />
+                    Sea of Thieves
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      src="./src/svg/more/outer.svg"
+                      alt="The Outer Worlds 2"
+                      class="w-5"
+                    />
+                    The Outer Worlds 2
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center gap-2 px-2 py-1 hover:text-white"
+                  >
+                    <img
+                      src="./src/svg/more/tony.svg"
+                      alt="Tony Hawk’s Pro Skater 3 + 4"
+                      class="w-5"
+                    />
+                    Tony Hawk’s Pro Skater 3 + 4
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Quick links: replaced with Battle.net Balance (mobile) -->
+      <div class="flex flex-col gap-2 text-white">
+        <div class="w-full">
+          <div
+            class="w-full text-left flex items-center gap-3 px-3 py-2 rounded hover:bg-stone-700 mobile-cat-toggle cursor-pointer"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+          >
+            
+            <span>battle.net Balance</span>
+            <img class="ml-auto w-3" src="./src/svg/downarrow.svg" alt="expand" />
+          </div>
+          <ul class="ml-6 mt-2 text-gray-300 space-y-1 hidden">
+            <li>
+              <a href="#" class="flex items-center gap-2 px-2 py-2 hover:text-white">
+                <img class="w-5" src="./src/svg/addbalance.svg" alt="Add balance" />
+                Add balance
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-2 px-2 py-2 hover:text-white">
+                <img class="w-5" src="./src/svg/gift.svg" alt="Gift balance" />
+                Gift balance
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-2 px-2 py-2 hover:text-white">
+                <img class="w-5" src="./src/svg/balance.svg" alt="Balance history" />
+                Balance history
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-2 px-2 py-2 hover:text-white">
+                <img class="w-5" src="./src/svg/help.svg" alt="Balance help" />
+                Balance help
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  <!-- search mobile -->
+  <div id="mobile-top-search" class="sm:hidden w-[full]">
+      <div class="relative group">
+        <!-- آیکون سرچ -->
+        <div
+          class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none transition-all duration-300"
+        >
+          <img class="w-6" src="./src/svg/search.svg" alt="search" />
+        </div>
+
+        <!-- اینپوت سرچ -->
+        <input
+          id="mobile-top-search-input"
+          type="search"
+          placeholder="Search..."
+          class="w-full focus:w-full transition-all duration-500 ease-in-out bg-[#2b2b2b] text-white h-12 rounded-md pl-10 pr-4 outline-none placeholder-gray-400 focus:cursor-text"
+        />
+      </div>
+    </div>
+
+    <!-- search mobile -->
+
+    <!-- Header / Navigation -->
+    <header class="#15171e relative z-50">
+      <div
+        class="w-[full] mx-auto flex items-center justify-between h-16 font-bold text-[18px]"
+      >
+        <div
+          class="hidden md:flex items-center justify-center md:justify-start h-16 px-4 bg-[#15171e]"
+        >
+          <img src="./src/svg/battlenet.svg" alt="Logo" class="w-34" />
+        </div>
+        <nav class="hidden md:flex">
+          <div
+            class="leading-[50px] h-[50px] flex flex-row flex-wrap gap-3 hover:bg-stone-800 rounded-[5px] px-3"
+          >
+            <img class="w-[25px]" src="./src/svg/download.svg" alt="" />
+            <a href="#">Download battle.net</a>
+          </div>
+
+          <div
+            class="leading-[50px] h-[50px] flex flex-row flex-wrap gap-3 hover:bg-stone-800 rounded-[5px] px-3"
+          >
+            <img class="w-[25px]" src="./src/svg/support.svg" alt="" />
+            <a href="#">Support</a>
+          </div>
+
+          <div
+            class="leading-[50px] h-[50px] flex flex-row flex-wrap gap-3 hover:bg-stone-800 px-3 rounded-[5px] group relative z-60"
+          >
+            <img class="w-[25px]" src="./src/svg/account.svg" alt="" />
+            <a href="#">Account</a>
+            <div
+          class="hidden group-hover:flex flex-col absolute top-[60px] right-0 w-[350px] h-[440px] bg-[#20222c] justify-end box-border  border-[0.5px] border-gray-600"
+        >
+        <btn class="py-3 bg-[#1763a5] hover:bg-[#2774b8] w-[320px] h-[50px] items-center justify-center rounded-md flex gap-1.5 transition-colors duration-300 ml-4 p-2 ">
+          
+            <a href="./login.html">Log in</a>
+          </btn>
+          
+          <div class="py-3 hover:bg-[#2b2b2b] h-[60px] rounded-md flex gap-1.5 items-center pl-4 m-2">
+            <img class="w-5" src="./src/svg/wish.svg" alt="" />
+            Wish list
+          </div>
+          <div class="py-3 hover:bg-[#2b2b2b] h-[60px] rounded-md flex gap-1.5 items-center pl-4 m-2">
+            <img class="w-5" src="./src/svg/redeem.svg" alt="" />
+            Redeem Code
+          </div>
+          <div class="py-3 hover:bg-[#2b2b2b] h-[60px] rounded-md flex gap-1.5 items-center pl-4 m-2">
+            <img class="w-5" src="./src/svg/creeat.svg" alt="" />
+            Change battle tag
+          </div>
+          <div class="py-3 hover:bg-[#2b2b2b] h-[60px] rounded-md flex gap-1.5 items-center pl-4 m-2">
+            <img class="w-5" src="./src/svg/support.svg" alt="Support" />
+            Support
+          </div>
+          
+          <div class="py-3 w-[350px] bg-stone-700  hover:bg-[#2b2b2b] h-[60px] pl-4 p-2 flex gap-1.5 items-center">
+            <img class="w-5" src="./src/svg/createaccount.svg" alt="" />
+            Create Account
+          </div>
+        </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- قسمت سرچ و کتگوری -->
+    <div
+      class="w-[full] h-20 rounded-md hidden md:flex flex-row items-center justify-center gap-1.5 font-bold text-[#bdbdbd]"
+    >
+      <div class="w-[80%] bg-[#2e2e2e] rounded-md h-16 flex">
+        <div
+          class="hidden md:flex justify-center items-center px-3 hover:bg-stone-600 group relative gap-2"
+        >
+          <div>Warcraft</div>
+          <img class="w-3" src="./src/svg/downarrow.svg" alt="" />
+          <!-- زیر منو وارکرافت -->
+          <div
+            class="w-[270px] h-[fit] overflow-y-auto hidden group-hover:flex group-hover:bg-[#2b2b2b] absolute top-[72px] left-0 border-[0.5px] border-gray-600 box-border p-2 flex-col z-50"
+          >
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img class="w-12" src="./src/svg/warcraft/wwarcrft.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">World of Warcraft</h3>
+                <p class="text-[12px] text-gray-400">
+                  Massively Multiplayer RPG
+                </p>
+              </div>
+            </div>
+
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img class="w-12" src="./src/svg/warcraft/wwcraftc.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">
+                  World of Warcraft Classic
+                </h3>
+                <p class="text-[12px] text-gray-400">
+                  Massively Multiplayer RPG
+                </p>
+              </div>
+            </div>
+
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img class="w-12" src="./src/svg/warcraft/rumble.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Warcraft Rumble</h3>
+                <p class="text-[12px] text-gray-400">
+                  Massively Multiplayer RPG
+                </p>
+              </div>
+            </div>
+
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img class="w-12" src="./src/svg/warcraft/wcrft.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Warcraft</h3>
+                <p class="text-[12px] text-gray-400">
+                  Massively Multiplayer RPG
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- زیر منو وارکرافت  تمام-->
+        </div>
+
+        <div
+          class="flex justify-center items-center px-3 hover:bg-stone-600 group relative gap-2"
+        >
+          <div>Diablo</div>
+          <img class="w-3" src="./src/svg/downarrow.svg" alt="" />
+          <!-- زیر منو دیابلو  -->
+          <div
+            class="w-[270px] h-[fit] hidden group-hover:flex group-hover:bg-[#2b2b2b] absolute top-[72px] left-0 border-[0.5px] border-gray-600 box-border p-2 flex-col z-50"
+          >
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img class="w-12" src="./src/svg/diablo/diablo.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Diablo IV</h3>
+                <p class="text-[12px] text-gray-400">Action RPG</p>
+              </div>
+            </div>
+
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img class="w-12" src="./src/svg/diablo/diablo2.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Diablo Immortal</h3>
+                <p class="text-[12px] text-gray-400">Action RPG</p>
+              </div>
+            </div>
+
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img class="w-12" src="./src/svg/diablo/diablo3.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Diablo III</h3>
+                <p class="text-[12px] text-gray-400">Action RPG</p>
+              </div>
+            </div>
+
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img class="w-12" src="./src/svg/diablo/diablo4.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Diablo II: Resurrected</h3>
+                <p class="text-[12px] text-gray-400">Action RPG</p>
+              </div>
+            </div>
+
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img
+                class="w-12 h-10"
+                src="./src/svg/diablo/diablo5.svg"
+                alt=""
+              />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Diablo</h3>
+                <p class="text-[12px] text-gray-400">Action RPG</p>
+              </div>
+            </div>
+          </div>
+          <!-- زیر منو دیابلو  تمام-->
+        </div>
+
+        <div
+          class="flex justify-center items-center px-3 hover:bg-stone-600 group relative gap-2"
+        >
+          <div>Owerwatch</div>
+          <img class="w-3" src="./src/svg/downarrow.svg" alt="" />
+          <!-- زیر منو اورواچ  -->
+          <div
+            class="w-[270px] h-[fit] overflow-y-auto hidden group-hover:flex group-hover:bg-[#2b2b2b] absolute top-[72px] left-0 border-[0.5px] border-gray-600 box-border p-2 flex-col z-50"
+          >
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img class="w-12" src="./src/svg/overwatch/overwat.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Overwatch 2</h3>
+                <p class="text-[12px] text-gray-400">Team-Based Action Game</p>
+              </div>
+            </div>
+          </div>
+          <!-- زیر منو اورواچ  تمام-->
+        </div>
+
+        <div
+          class="flex justify-center items-center px-3 hover:bg-stone-600 group relative gap-2"
+        >
+          <div>Heartstone</div>
+          <img class="w-3" src="./src/svg/downarrow.svg" alt="" />
+          <!-- زیر منو هارت استون -->
+          <div
+            class="w-[270px] h-[fit] overflow-y-auto hidden group-hover:flex group-hover:bg-[#2b2b2b] absolute top-[72px] left-0 border-[0.5px] border-gray-600 box-border p-2 flex-col z-50"
+          >
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img class="w-12" src="./src/svg/hearts/heart.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Hearthstone</h3>
+                <p class="text-[12px] text-gray-400">Strategy Card Game</p>
+              </div>
+            </div>
+          </div>
+          <!-- زیر منو هارت استون تمام-->
+        </div>
+
+        <div
+          class="flex justify-center items-center px-3 hover:bg-stone-600 group relative gap-2"
+        >
+          <div>Starcraft</div>
+          <img class="w-3" src="./src/svg/downarrow.svg" alt="" />
+          <!-- زیر منو اسکرفت -->
+          <div
+            class="w-[270px] h-[fit] overflow-y-auto hidden group-hover:flex group-hover:bg-[#2b2b2b] absolute top-[72px] left-0 border-[0.5px] border-gray-600 box-border p-2 flex-col z-50"
+          >
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img
+                class="w-12"
+                src="./src/svg/starcraft/starcraft2.svg"
+                alt=""
+              />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">StarCraft II</h3>
+                <p class="text-[12px] text-gray-400">Real-time Strategy</p>
+              </div>
+            </div>
+
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img
+                class="w-12"
+                src="./src/svg/starcraft/starcraft.svg"
+                alt=""
+              />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">StarCraft</h3>
+                <p class="text-[12px] text-gray-400">Real-time Strategy</p>
+              </div>
+            </div>
+          </div>
+          <!-- زیر منو اسکرفت تمام-->
+        </div>
+
+        <div
+          class="flex justify-center items-center px-3 hover:bg-stone-600 group relative gap-2"
+        >
+          <div>Call of duty</div>
+          <img class="w-3" src="./src/svg/downarrow.svg" alt="" />
+
+          <!-- زیر منو کال آف دیوتی -->
+
+          <div
+            class="w-[270px] h-[500px] overflow-y-auto hidden group-hover:flex group-hover:bg-[#2b2b2b] absolute top-[72px] left-0 border-[0.5px] border-gray-600 box-border p-2 flex-col z-50"
+          >
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img class="w-12" src="./src/svg/call_of_duty/bops7.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Black Ops 7</h3>
+                <p class="text-[12px] text-gray-400">Action Shooter</p>
+              </div>
+            </div>
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img class="w-12" src="./src/svg/call_of_duty/bops6.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Black Ops 6</h3>
+                <p class="text-[12px] text-gray-400">Action Shooter</p>
+              </div>
+            </div>
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img
+                class="w-12"
+                src="./src/svg/call_of_duty/warzone.svg"
+                alt=""
+              />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">warzone</h3>
+                <p class="text-[12px] text-gray-400">Action Shooter</p>
+              </div>
+            </div>
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img
+                class="w-12"
+                src="./src/svg/call_of_duty/wfare3.svg"
+                alt=""
+              />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Modern Warfare III</h3>
+                <p class="text-[12px] text-gray-400">Action Shooter</p>
+              </div>
+            </div>
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img
+                class="w-12"
+                src="./src/svg/call_of_duty/wfare2.svg"
+                alt=""
+              />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Modern Warfare II</h3>
+                <p class="text-[12px] text-gray-400">Action Shooter</p>
+              </div>
+            </div>
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img src="./src/svg/call_of_duty/vaguard.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Vanguard</h3>
+                <p class="text-[12px] text-gray-400">Action Shooter</p>
+              </div>
+            </div>
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img src="./src/svg/call_of_duty/bopscold.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Black Ops Cold War</h3>
+                <p class="text-[12px] text-gray-400">Action Shooter</p>
+              </div>
+            </div>
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img
+                class="w-12"
+                src="./src/svg/call_of_duty/modernwfare2.svg"
+                alt=""
+              />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">
+                  Modern Warfare 2 Campaign Remastered
+                </h3>
+                <p class="text-[12px] text-gray-400">Action Shooter</p>
+              </div>
+            </div>
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img class="w-12" src="./src/svg/call_of_duty/bops4.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Black Ops 4</h3>
+                <p class="text-[12px] text-gray-400">Action Shooter</p>
+              </div>
+            </div>
+            <div class="flex p-2 gap-3 hover:bg-[#222222]">
+              <img
+                class="w-12"
+                src="./src/svg/call_of_duty/modernwar.svg"
+                alt=""
+              />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Modern Warfare</h3>
+                <p class="text-[12px] text-gray-400">Action Shooter</p>
+              </div>
+            </div>
+          </div>
+          <!-- زیر منو کال آف دیوتی اتمام-->
+        </div>
+
+        <div
+          class="flex justify-center items-center px-3 hover:bg-stone-600 group relative gap-2"
+        >
+          <div>More</div>
+          <img class="w-3" src="./src/svg/downarrow.svg" alt="" />
+          <!-- زیر منو مورر -->
+          <div
+            class="w-[600px] h-[400px] hidden group-hover:flex group-hover:bg-[#2b2b2b] absolute top-[72px] left-0 border-[0.5px] border-gray-600 box-border p-2 flex-col flex-wrap z-50"
+          >
+            <div class="flex p-2 hover:bg-[#222222]">
+              <img src="./src/svg/more/avowed.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Avowed</h3>
+                <p class="text-[12px] text-gray-400">
+                  First-person Fantasy RPG
+                </p>
+              </div>
+            </div>
+            <div class="flex p-2 hover:bg-[#222222]">
+              <img src="./src/svg/more/blizard.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">
+                  Blizzard Arcade Collection
+                </h3>
+                <p class="text-[12px] text-gray-400">Bundle</p>
+              </div>
+            </div>
+            <div class="flex p-2 hover:bg-[#222222]">
+              <img src="./src/svg/more/crash.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Crash Bandicoot 4</h3>
+                <p class="text-[12px] text-gray-400">Platformer</p>
+              </div>
+            </div>
+            <div class="flex p-2 hover:bg-[#222222]">
+              <img src="./src/svg/more/doom.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">DOOM: The Dark Ages</h3>
+                <p class="text-[12px] text-gray-400">Action Shooter</p>
+              </div>
+            </div>
+            <div class="flex p-2 hover:bg-[#222222]">
+              <img class="w-12" src="./src/svg/more/heroes.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Heroes of the Storm</h3>
+                <p class="text-[12px] text-gray-400">MOBA</p>
+              </div>
+            </div>
+            <div class="flex p-2 hover:bg-[#222222]">
+              <img src="./src/svg/more/seaofthieves.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">Sea of Thieves</h3>
+                <p class="text-[12px] text-gray-400">Action Adventure</p>
+              </div>
+            </div>
+            <div class="flex p-2 hover:bg-[#222222]">
+              <img src="./src/svg/more/outer.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">The Outer Worlds 2</h3>
+                <p class="text-[12px] text-gray-400">Action RPG</p>
+              </div>
+            </div>
+            <div class="flex p-2 hover:bg-[#222222]">
+              <img src="./src/svg/more/tony.svg" alt="" />
+              <div>
+                <h3 class="font-bold text-[#dbc9c9]">
+                  Tony Hawk’s Pro Skater 3 + 4
+                </h3>
+                <p class="text-[12px] text-gray-400">Extreme Action Sports</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- زیر منو مورر تمام-->
+      </div>
+      <!-- قسمت سرچ -->
+
+      <div>
+        <div class="relative group">
+          <!-- آیکون سرچ -->
+          <div
+            class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none transition-all duration-300"
+          >
+            <img class="w-6 sm:w-8" src="./src/svg/search.svg" alt="search" />
+          </div>
+
+          <!-- اینپوت سرچ -->
+          <input
+            type="search"
+            placeholder="Search..."
+            class="w-10 sm:w-14 focus:w-60 sm:focus:w-full transition-all duration-500 ease-in-out bg-[#2b2b2b] text-white h-12 sm:h-16 rounded-md pl-10 pr-4 outline-none placeholder-gray-400 focus:cursor-text"
+          />
+        </div>
+      </div>
+
+      <!-- قسمت بتل.نت -->
+
+      <div
+        class="w-[14%] bg-[#2e2e2e] rounded-md h-16 flex justify-center items-center hover:bg-stone-600 group relative z-40 gap-3"
+      >
+        <div>battle.net Balance</div>
+        <div><img class="w-3" src="./src/svg/downarrow.svg" alt="" /></div>
+        <div
+          class="hidden group-hover:flex flex-col absolute top-[72px] right-0 w-[350px] h-[200px] bg-[#33353e] justify-end box-border p-2 border-[0.5px] border-gray-600"
+        >
+          <div class="py-3 hover:bg-[#2b2b2b] h-[25%] rounded-md flex gap-1.5">
+            <img class="w-5" src="./src/svg/addbalance.svg" alt="" />
+            add balance
+          </div>
+          <div class="py-3 hover:bg-[#2b2b2b] h-[25%] rounded-md flex gap-1.5">
+            <img class="w-5" src="./src/svg/gift.svg" alt="" />
+            gift balance
+          </div>
+          <div class="py-3 hover:bg-[#2b2b2b] h-[25%] rounded-md flex gap-1.5">
+            <img class="w-5" src="./src/svg/balance.svg" alt="" />
+            balance history
+          </div>
+          <div class="py-3 hover:bg-[#2b2b2b] h-[25%] rounded-md flex gap-1.5">
+            <img class="w-5" src="./src/svg/help.svg" alt="" />
+            balance help
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--END search item and catagories -->
+
+    <!-- سوییپر واکنش‌گرا -->
+    <div class="w-full">
+      <!-- Swiper Container -->
+      <div class="swiper mySwiper relative">
+        <div class="swiper-wrapper">
+          <!-- Slide 1 -->
+          <div class="swiper-slide relative sm:h-full">
+            <img
+              src="./src/image/7.png"
+              class="sm:h-full w-screen h-[450px] object-cover object-bottom"
+              alt="Diablo"
+            />
+
+            <!-- تصویر دوم -->
+            <img
+              class="overlay-center-mobile absolute left-4 sm:left-16 top-24 sm:top-18 w-60 sm:w-auto"
+              src="./src/image/png/7.7.png"
+              alt=""
+            />
+            <!-- متن و دکمه -->
+            <div
+              class="absolute bottom-20 sm:bottom-40 left-4 sm:left-4 text-white space-y-2 sm:space-y-4"
+            >
+              <h2
+                class="w-[300px] sm:w-[330px] text-center absolute -top-20 left-8 sm:top-[-50px] text-lg sm:text-2xl font-bold"
+              >
+                Get the Reznov Challenge Pack and more
+              </h2>
+              <button
+                class="w-[250px] h-[60px] sm:w-[300px] sm:h-[60px] px-4 sm:px-6 py-2 sm:py-3 mt-2 sm:mt-4 absolute top-2 sm:top-5 bg-[#1d5bac] hover:outline-2 hover:outline-[#7692b7] rounded-lg font-semibold text-2xl sm:text-base left-12"
+              >
+                Pre-purchase Now
+              </button>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="swiper-slide relative">
+            <img
+              src="./src/image/1.png"
+              class="w-full h-[60vh] sm:h-full object-cover object-center"
+              alt="Overwatch"
+            />
+            <img
+              class="overlay-center-mobile sm:w-[200px] absolute left-4 sm:left-40 top-24 sm:top-8 w-60"
+              src="./src/image/png/1.1.png"
+              alt=""
+            />
+
+            <div
+              class="absolute bottom-16 sm:bottom-[180px] left-4 sm:left-14 text-white space-y-2 sm:space-y-4"
+            >
+              <h2
+                class="w-[300px] sm:w-[330px] text-center absolute -top-20 left-8 sm:top-[-50px] text-lg sm:text-2xl font-bold"
+              >
+                Forge your fate with the Tavern Pass today!
+              </h2>
+              <button
+                class="w-[250px] h-[60px] sm:w-[300px] sm:h-[60px] px-4 sm:px-6 py-2 sm:py-3 mt-2 sm:mt-4 absolute -top-2.5 sm:top-5 bg-[#1d5bac] hover:outline-2 hover:outline-[#7692b7] rounded-lg font-semibold text-2xl sm:text-base left-12"
+              >
+                Join Battle
+              </button>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="swiper-slide relative">
+            <img
+              src="./src/image/4.png"
+              class="w-full h-[60vh] sm:h-full object-cover object-center"
+              alt="Warcraft"
+            />
+            <img
+              class="overlay-center-mobile absolute left-4 sm:left-26 top-54 sm:top-34 w-84 sm:w-auto"
+              src="./src/image/png/4.4.png"
+              alt=""
+            />
+            <div
+              class="absolute bottom-20 sm:bottom-40 -left-4 sm:left-14 text-white space-y-2 sm:space-y-4"
+            >
+              <h2
+                class="w-[340px] sm:w-[330px] text-center absolute -top-10 left-8 sm:top-[-50px] text-lg sm:text-2xl font-bold"
+              >
+                Season 06 is live. Get the new BlackCell Pack.
+              </h2>
+              <button
+                class="w-[250px] h-[60px] sm:w-[300px] sm:h-[60px] px-4 sm:px-6 py-2 sm:py-3 mt-2 sm:mt-4 absolute top-2 sm:top-5 bg-[#1d5bac] hover:outline-2 hover:outline-[#7692b7] rounded-lg font-semibold text-2xl sm:text-base sm:left-12 left-24"
+              >
+                Explore Now
+              </button>
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="swiper-slide relative h-[60vh] sm:h-full">
+            <img
+              src="./src/image/5.png"
+              class="w-full h-[60vh] sm:h-full object-cover object-center"
+              alt="Warcraft"
+            />
+            <img
+              class="overlay-center-mobile absolute left-4 sm:left-16 top-24 sm:top-8 w-60 sm:w-auto"
+              src="./src/image/png/5.5.png"
+              alt=""
+            />
+
+            <div
+              class="absolute bottom-20 sm:bottom-40 left-4 sm:left-14 text-white space-y-2 sm:space-y-4"
+            >
+              <h2
+                class="w-[300px] sm:w-[330px] text-center absolute -top-20 left-8 sm:top-[-30px] sm:left-0 text-lg sm:text-2xl font-bold"
+              >
+                Trick or treat with the Premium Battle Pass
+              </h2>
+              <button
+                class="w-[250px] h-[60px] sm:w-[300px] sm:h-[60px] px-4 sm:px-6 py-2 sm:py-3 mt-2 sm:mt-4 absolute top-2 sm:top-5 bg-[#1d5bac] hover:outline-2 hover:outline-[#7692b7] rounded-lg font-semibold text-2xl sm:text-base left-12 sm:left-0"
+              >
+                Explore Now
+              </button>
+            </div>
+          </div>
+
+          <!-- Slide 5 -->
+          <div class="swiper-slide relative h-[60vh] sm:h-full">
+            <img
+              src="./src/image/3.png"
+              class="w-full h-[60vh] sm:h-full object-cover object-center"
+              alt="Warcraft"
+            />
+            <img
+              class="overlay-center-mobile absolute left-4 sm:left-16 top-24 sm:top-18 w-60 sm:w-auto"
+              src="./src/image/png/3.3.png"
+              alt=""
+            />
+
+            <div
+              class="absolute bottom-20 sm:bottom-40 left-4 sm:left-14 text-white space-y-2 sm:space-y-4"
+            >
+              <h2
+                class="w-[300px] sm:w-[330px] text-center absolute -top-20 left-8 sm:-top-10 text-lg sm:text-2xl font-bold"
+              >
+                The Universe needs a hero, but you’ll have to do
+              </h2>
+              <button
+                class="w-[250px] h-[60px] sm:w-[300px] sm:h-[60px] px-4 sm:px-6 py-2 sm:py-3 mt-2 sm:mt-4 absolute top-2 sm:top-5 bg-[#1d5bac] hover:outline-2 hover:outline-[#7692b7] rounded-lg font-semibold text-2xl sm:text-base left-12 sm:left-8"
+              >
+                Explore Now
+              </button>
+            </div>
+          </div>
+
+          <!-- Slide 6 -->
+          <div class="swiper-slide relative h-[60vh] sm:h-full">
+            <img
+              src="./src/image/6.png"
+              class="w-full h-[60vh] sm:h-full object-cover object-top"
+              alt="Warcraft"
+            />
+            <img
+              class="overlay-center-mobile absolute left-4 sm:left-16 top-24 sm:top-6 w-60 sm:w-auto"
+              src="./src/image/png/6.6.png"
+              alt=""
+            />
+
+            <div
+              class="absolute bottom-20 sm:bottom-40 left-4 sm:left-4 text-white space-y-2 sm:space-y-4"
+            >
+              <h2
+                class="w-[300px] sm:w-[330px] text-center absolute -top-20 left-8 sm:top-[-50px] text-lg sm:text-2xl font-bold"
+              >
+                Unleash chaos in the new season, now live
+              </h2>
+              <button
+                class="w-[250px] h-[72px] sm:w-[300px] sm:h-[60px] px-4 sm:px-6 py-2 sm:py-3 mt-2 sm:mt-4 absolute -top-4 sm:top-5 bg-[#1d5bac] hover:outline-2 hover:outline-[#7692b7] rounded-lg font-semibold text-3xl sm:text-base left-12"
+              >
+                Purchase Battle Pass Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- دکمه‌های Next و Prev روی تصویر -->
+        <div class="swiper-button-next outline-1 outline-white">
+          <img src="./src/svg/rightarrow.svg" alt="" />
+        </div>
+        <div class="swiper-button-prev outline-1 outline-white">
+          <img src="./src/svg/leftarrow.svg" alt="" />
+        </div>
+      </div>
+
+      <!-- Pagination بیرون و زیر تصویر -->
+      <div class="flex justify-center mt-4">
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+    <!-- سوییپر واکنش‌گرا پایان -->
+
+    <!--قسمت ریکامند -->
+
+    <div
+      class="text-2xl font-bold mt-20 mb-0 text-white text-left sm:text-left"
+    >
+      Recommended
+    </div>
+
+    <div class="flex flex-wrap gap-[34px] mt-0 justify-center sm:justify-start">
+      <!-- CARD 1 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/recommend/1.png"
+              class="w-full object-cover"
+              alt=""
+            />
+            <div
+              class="absolute left-3 top-3 bg-red-600 text-white font-semibold px-3 py-1 rounded-[5px] text-[14px] sm:text-[18px]"
+            >
+              Pre-purchase
+            </div>
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/warcraft/wwarcrft.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                World of Warcraft
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              World of Warcraft<sup>®</sup>: Midnight
+            </p>
+            <p class="text-amber-400 text-sm sm:text-base">
+              Coming 2026. Pre-purchase the Epic Edition now and dive into Beta
+              on November 11!
+            </p>
+            <p class="text-[12px]">Massively Multiplayer RPG</p>
+            <div
+              class="mt-3 text-white text-[14px] sm:text-[16px] font-medium py-1"
+            >
+              From $49.99
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/recommend/2.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/diablo/diablo.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Diablo IV
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Diablo<sup>®</sup> IV Expansion Bundle
+            </p>
+            <p class="text-[12px] h-22">Action RPG</p>
+            <div
+              class="mt-3 text-white text-[14px] sm:text-[16px] font-medium py-1"
+            >
+              $79.99
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/recommend/3.png"
+              class="w-full object-cover"
+              alt=""
+            />
+            <div
+              class="absolute left-3 top-3 bg-red-600 text-white font-semibold px-3 py-1 rounded-[5px] text-[14px] sm:text-[18px]"
+            >
+              Pre-purchase
+            </div>
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/call_of_duty/bops7.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Call of Duty Black Ops 7
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Call of Duty<sup>®</sup>: Black Ops 7 - Vault Edition
+            </p>
+            <p class="text-amber-400 text-sm sm:text-base">
+              Available November 14th - Pre-Purchase Now!
+            </p>
+            <p class="text-[12px] h-14">Action shooter</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              $99.99
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/recommend/4.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/overwatch/overwat.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Overwatch2
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Overwatch<sup>®</sup>2
+            </p>
+            <p class="text-[12px] h-32">Team-Based Action Game</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              Play for free
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 5 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/recommend/5.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/hearts/heart.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Heartstone
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Heartstone<sup>®</sup>
+            </p>
+            <p class="text-[12px] h-[120px]">Strategy Card Game</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              Play for free
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 6 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/recommend/6.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/call_of_duty/warzone.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Call of Duty: Warzone
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Call of Duty<sup>®</sup>: Warzone
+            </p>
+            <p class="text-amber-400 text-sm sm:text-base">Free for everyone</p>
+            <p class="text-[12px] h-24">Action shooter</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              Play for free
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 7 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/recommend/7.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/diablo/diablo4.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Diablo Immortal
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Diablo Immortal<sup>™</sup>
+            </p>
+            <p class="text-[12px] h-30">Action RPG</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              Play for free
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 8 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/recommend/8.png"
+              class="h-[27vh] w-screen object-cover object-top"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/diablo/diablo2.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Diablo II: Resurrected
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Diablo II: Resurrected<sup>™</sup>
+            </p>
+            <p class="text-[12px] h-30">Action RPG</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              $49.99
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- قسمت ریکامند تمام -->
+
+    <!--قسمت فیچرد-->
+
+    <div
+      class="text-2xl font-bold mt-20 mb-0 text-white text-left sm:text-left"
+    >
+      Featured
+    </div>
+
+    <div class="flex flex-wrap gap-[34px] mt-0 justify-center sm:justify-start">
+      <!-- CARD 1 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/featured/1.png"
+              class="w-full object-cover"
+              alt=""
+            />
+            <div
+              class="absolute left-3 top-3 bg-red-600 text-white font-semibold px-3 py-1 rounded-[5px] text-[14px] sm:text-[18px]"
+            >
+              Pre-purchase
+            </div>
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/warcraft/wwarcrft.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                World of Warcraft
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              World of Warcraft<sup>®</sup>: Midnight
+            </p>
+            <p class="text-amber-400 text-sm sm:text-base">
+              Coming 2026. Pre-purchase the Epic Edition now and dive into Beta
+              on November 11!
+            </p>
+            <p class="text-[12px]">Massively Multiplayer RPG</p>
+            <div
+              class="mt-3 text-white text-[14px] sm:text-[16px] font-medium py-1"
+            >
+              From $49.99
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 2 -->
+
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/featured/2.png"
+              class="w-full object-cover"
+              alt=""
+            />
+            <div
+              class="absolute left-3 top-3 bg-red-600 text-white font-semibold px-3 py-1 rounded-[5px] text-[14px] sm:text-[18px]"
+            >
+              Pre-purchase
+            </div>
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/call_of_duty/bops7.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Call of Duty Black Ops 7
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Call of Duty<sup>®</sup>: Black Ops 7 - Vault Edition
+            </p>
+            <p class="text-amber-400 text-sm sm:text-base">
+              Available November 14th - Pre-Purchase Now!
+            </p>
+            <p class="text-[12px] h-14">Action shooter</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              $99.99
+            </div>
+          </div>
+        </article>
+      </div>
+      <!-- CARD 3 -->
+
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/featured/3.png"
+              class="w-full object-cover"
+              alt=""
+            />
+            <div
+              class="absolute left-3 top-3 bg-red-600 text-white font-semibold px-3 py-1 rounded-[5px] text-[14px] sm:text-[18px]"
+            >
+              New
+            </div>
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/hearts/heart.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                The Outer Worlds 2
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              The Outer Worlds 2 Premium Edition
+            </p>
+            <p class="text-amber-400 text-sm sm:text-base">
+              Buy on Battle.net or Xbox, play on both
+            </p>
+            <p class="text-[12px] h-[52px]">Strategy Card Game</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              $99.99
+            </div>
+          </div>
+        </article>
+      </div>
+      <!-- CARD 4 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/featured/4.png"
+              class="w-full object-cover"
+              alt=""
+            />
+            <div
+              class="absolute left-3 top-3 bg-red-600 text-white font-semibold px-3 py-1 rounded-[5px] text-[14px] sm:text-[18px]"
+            >
+              New
+            </div>
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/overwatch/overwat.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Heartstone
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Available through March 10, 2026
+            </p>
+            <p class="text-[12px] h-24">Team-Based Action Game</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              Play for free
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 5 -->
+
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/featured/5.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/diablo/diablo.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Diablo IV
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Diablo<sup>®</sup> IV Expansion Bundle
+            </p>
+            <p class="text-[12px] h-22">Action RPG</p>
+            <div
+              class="mt-3 text-white text-[14px] sm:text-[16px] font-medium py-1"
+            >
+              $79.99
+            </div>
+          </div>
+        </article>
+      </div>
+      <!-- CARD 6 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/featured/6.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/warcraft/wwcraftc.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                World of Warcraft Mists of Pandaria Classic
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Call of Duty<sup>®</sup>: Warzone
+            </p>
+            <p class="text-amber-400 text-sm sm:text-base">Free for everyone</p>
+            <p class="text-[12px] h-21">Action shooter</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              Play for free
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 7 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/featured/7.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/diablo/diablo2.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Diablo Immortal
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Diablo Immortal<sup>™</sup>
+            </p>
+            <p class="text-[12px] h-33">Action RPG</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              1,000&nbsp;Platinum
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 8 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img src="./src/image/featured/8.png" class="" alt="" />
+            <div
+              class="absolute left-3 top-3 bg-red-600 text-white font-semibold px-3 py-1 rounded-[5px] text-[14px] sm:text-[18px]"
+            >
+              New
+            </div>
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/overwatch/overwat.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Owerwatch
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Diablo II: Resurrected<sup>™</sup>
+            </p>
+            <p class="text-amber-400 text-sm sm:text-base">
+              Get the Overwatch 2: Season 19 Premium Battle Pass + 20 Tier
+              Skips*, Vampire Kiriko and R-7K Preserver Ramattra Legendary
+              skins, plus 2000 Overwatch Coins
+            </p>
+            <p class="text-[12px] h-3">Action RPG</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              $49.99
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- قسمت فیچرد تمام -->
+
+    <!--قسمت ترندینگ-->
+
+    <div
+      class="text-2xl font-bold mt-20 mb-0 text-white text-left sm:text-left"
+    >
+      Trending now
+    </div>
+
+    <div class="flex flex-wrap gap-[34px] mt-0 justify-center sm:justify-start">
+      <!-- CARD 1 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/trending/1.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/battle.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Battle.net Services
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Battle.net<sup>®</sup>:Balance
+            </p>
+
+            <p class="text-[12px] h-32">Game service</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              Learn more
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/trending/2.png"
+              class="w-full object-cover"
+              alt=""
+            />
+            <div
+              class="absolute left-3 top-3 bg-red-600 text-white font-semibold px-3 py-1 rounded-[5px] text-[14px] sm:text-[18px]"
+            >
+              Pre-purchase
+            </div>
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/warcraft/wwarcrft.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                World of Warcraft
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              World of Warcraft<sup>®</sup>: Midnight
+            </p>
+            <p class="text-amber-400 text-sm sm:text-base">
+              Coming 2026. Pre-purchase the Epic Edition now and dive into Beta
+              on November 11!
+            </p>
+            <p class="text-[12px]">Massively Multiplayer RPG</p>
+            <div
+              class="mt-3 text-white text-[14px] sm:text-[16px] font-medium py-1"
+            >
+              From $49.99
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 3 -->
+
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/trending/3.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/call_of_duty/bops6.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Call of Duty Black Ops 6
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Call of Duty<sup>®</sup>: Black Ops 6 or Call of Duty<sup>®</sup>:
+              Warzone Points (CP)
+            </p>
+            <p class="text-amber-400 text-sm sm:text-base">
+              Use CP to get the Battle Pass!
+            </p>
+            <p class="text-[12px] h-[52px]">Strategy Card Game</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              $99.99
+            </div>
+          </div>
+        </article>
+      </div>
+      <!-- CARD 4 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/trending/4.png"
+              class="w-full object-cover"
+              alt=""
+            />
+            <div
+              class="absolute left-3 top-3 bg-red-600 text-white font-semibold px-3 py-1 rounded-[5px] text-[14px] sm:text-[18px]"
+            >
+              New
+            </div>
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/overwatch/overwat.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Heartstone
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Across the Timeways Tavern Pass
+            </p>
+            <p class="text-[12px] h-24">Team-Based Action Game</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              Play for free
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 5 -->
+
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/trending/2.png"
+              class="w-full object-cover"
+              alt=""
+            />
+            <div
+              class="absolute left-3 top-3 bg-red-600 text-white font-semibold px-3 py-1 rounded-[5px] text-[14px] sm:text-[18px]"
+            >
+              New
+            </div>
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/overwatch/overwat.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Heartstone
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Across the Timeways Tavern Pass
+            </p>
+            <p class="text-[12px] h-26">Team-Based Action Game</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              Play for free
+            </div>
+          </div>
+        </article>
+      </div>
+      <!-- CARD 6 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/trending/6.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/battle.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Battle.net Services
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Game services
+            </p>
+            <p class="text-amber-400 text-sm sm:text-base">Free for everyone</p>
+            <p class="text-[12px] h-27">Action shooter</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              $10.00
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 7 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/trending/7.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/diablo/diablo2.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Diablo Immortal
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Diablo Immortal<sup>™</sup>
+            </p>
+            <p class="text-[12px] h-33">Action RPG</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              1,000&nbsp;Platinum
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 8 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img src="./src/image/trending/8.png" class="" alt="" />
+            <div
+              class="absolute left-3 top-3 bg-red-600 text-white font-semibold px-3 py-1 rounded-[5px] text-[14px] sm:text-[18px]"
+            >
+              New
+            </div>
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/overwatch/overwat.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Owerwatch
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Diablo II: Resurrected<sup>™</sup>
+            </p>
+            <p class="text-amber-400 text-sm sm:text-base">
+              Get the Overwatch 2: Season 19 Premium Battle Pass + 20 Tier
+              Skips*, Vampire Kiriko and R-7K Preserver Ramattra Legendary
+              skins, plus 2000 Overwatch Coins
+            </p>
+            <p class="text-[12px] h-3">Action RPG</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              $49.99
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- قسمت ترندینگ تمام -->
+
+    <!--قسمت موست گیفتد-->
+
+    <div
+      class="text-2xl font-bold mt-20 mb-0 text-white text-left sm:text-left"
+    >
+      Most Gifted
+    </div>
+
+    <div class="flex flex-wrap gap-[34px] mt-0 justify-center sm:justify-start">
+      <!-- CARD 1 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/recommend/4.png"
+              class="h-[27vh] w-screen object-cover object-top"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/diablo/diablo2.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Diablo II: Resurrected
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Diablo II: Resurrected<sup>™</sup>
+            </p>
+            <p class="text-[12px] h-30">Action RPG</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              $49.99
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/gifted/2.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/battle.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Battle.net Services
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Battle.net<sup>®</sup>:Balance
+            </p>
+
+            <p class="text-[12px] h-32">Game service</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              Learn more
+            </div>
+          </div>
+        </article>
+      </div>
+      <!-- CARD 3 -->
+
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/gifted/3.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/overwatch/overwat.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Overwatch2
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Overwatch<sup>®</sup>2
+            </p>
+            <p class="text-[12px] h-32">Team-Based Action Game</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              Play for free
+            </div>
+          </div>
+        </article>
+      </div>
+      <!-- CARD 4 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/recommend/1.png"
+              class="w-full object-cover"
+              alt=""
+            />
+            <div
+              class="absolute left-3 top-3 bg-red-600 text-white font-semibold px-3 py-1 rounded-[5px] text-[14px] sm:text-[18px]"
+            >
+              Pre-purchase
+            </div>
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/warcraft/wwarcrft.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                World of Warcraft
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              World of Warcraft<sup>®</sup>: Midnight
+            </p>
+            <p class="text-amber-400 text-sm sm:text-base">
+              Coming 2026. Pre-purchase the Epic Edition now and dive into Beta
+              on November 11!
+            </p>
+            <p class="text-[12px]">Massively Multiplayer RPG</p>
+            <div
+              class="mt-3 text-white text-[14px] sm:text-[16px] font-medium py-1"
+            >
+              From $49.99
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 5 -->
+
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/gifted/5.png"
+              class="w-full object-cover"
+              alt=""
+            />
+            <div
+              class="absolute left-3 top-3 bg-red-600 text-white font-semibold px-3 py-1 rounded-[5px] text-[14px] sm:text-[18px]"
+            >
+              New
+            </div>
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/overwatch/overwat.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Heartstone
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Across the Timeways Tavern Pass
+            </p>
+            <p class="text-[12px] h-26">Team-Based Action Game</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              Play for free
+            </div>
+          </div>
+        </article>
+      </div>
+      <!-- CARD 6 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/gifted/6.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/battle.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Battle.net Services
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Game services
+            </p>
+            <p class="text-amber-400 text-sm sm:text-base">Free for everyone</p>
+            <p class="text-[12px] h-27">Action shooter</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              $10.00
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 7 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/gifted/7.png"
+              class="w-full object-cover"
+              alt=""
+            />
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/diablo/diablo2.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Diablo Immortal
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Diablo Immortal<sup>™</sup>
+            </p>
+            <p class="text-[12px] h-33">Action RPG</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              1,000&nbsp;Platinum
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CARD 8 -->
+      <div class="w-full sm:w-[48%] lg:w-[23%] mt-5">
+        <article
+          class="bg-white rounded-[5px] overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
+        >
+          <div class="relative">
+            <img
+              src="./src/image/recommend/7.png"
+              class="w-full object-cover"
+              alt=""
+            />
+            <div
+              class="absolute left-3 top-3 bg-red-600 text-white font-semibold px-3 py-1 rounded-[5px] text-[14px] sm:text-[18px]"
+            >
+              Pre-purchase
+            </div>
+          </div>
+          <div
+            class="p-4 bg-[#2b2b2b] hover:bg-[#3b3b3b] transition-all duration-300"
+          >
+            <div class="flex gap-2 items-center">
+              <img
+                class="w-[22px] sm:w-[26px]"
+                src="./src/svg/call_of_duty/bops7.svg"
+                alt=""
+              />
+              <h3 class="font-bold text-gray-300 text-sm sm:text-base">
+                Call of Duty Black Ops 7
+              </h3>
+            </div>
+            <p class="mt-1 text-base sm:text-xl font-bold text-whitesmoke">
+              Call of Duty<sup>®</sup>: Black Ops 7 - Vault Edition
+            </p>
+            <p class="text-amber-400 text-sm sm:text-base">
+              Available November 14th - Pre-Purchase Now!
+            </p>
+            <p class="text-[12px] h-14">Action shooter</p>
+            <div
+              class="text-white text-[14px] sm:text-[16px] font-medium py-1 rounded-md"
+            >
+              $99.99
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- قسمت موست گیفتد تمام -->
+
+    <!-- قسمت بالای فوتر -->
+    <section class="w-full mt-12 bg-linear-to-r from-[#0b0d12] via-[#0e141d] to-[#0b0d12] text-white py-12 px-6 sm:px-12 flex flex-col-reverse sm:flex-row items-center justify-between relative overflow-hidden">
+
+  <!-- Background glow effect -->
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(0,174,255,0.15),transparent_60%)] pointer-events-none"></div>
+
+  <!-- Left Image (DOM: first) -> on mobile will be bottom because of flex-col-reverse -->
+  <div class="w-full sm:w-1/2 relative z-10">
+    <img
+      src="./src/image/desktopApp.png"
+      alt="Battle.net Promo"
+      class="w-full rounded-lg shadow-2xl object-cover"
+    />
+  </div>
+
+  <!-- Right Content (DOM: second) -> on mobile will appear above the image -->
+  <div class="w-full sm:w-1/2 sm:pl-12 flex flex-col items-start text-center sm:text-left relative z-10 mb-8 sm:mb-0">
+    <h1 class="text-3xl sm:text-5xl font-bold mb-4 text-[#00aeff] drop-shadow-[0_0_10px_rgba(0,174,255,0.5)]">
+      Dive into adventure
+    </h1>
+    <p class="text-gray-300 mb-6 leading-relaxed sm:text-[20px]">
+      Download Battle.net and join a community of millions.
+    </p>
+
+    <!-- Buttons -->
+    <div class="flex flex-col items-center justify-center ml-10 sm:flex-row gap-4">
+      <button
+        class="bg-[#00aeff] hover:outline-1 text-white font-semibold py-3 px-8 rounded-lg transition duration-200 shadow-[0_0_15px_rgba(0,174,255,0.5)]"
+      >
+        Download for windows
+      </button>
+      <button
+        class="w-60 sm:w-40 border border-[#00aeff] hover:outline-1 hover:outline-gray text-white font-semibold py-3 px-8 rounded-lg transition duration-200"
+      >
+        Learn More
+      </button>
+      
+    </div>
+    <p class="mt-10 ml-10">Also available for <span class="font-bold underline hover:text-cyan-800">Mac</span> and <span class="font-bold underline hover:text-cyan-800">Mobile<pan></p>
+  </div>
+</section>
+
+
+     <!-- قسمت بالای فوتر -->
+
+
+<!-- فوتر -->
+<footer class="w-full h-100 bg-[#0b0d12] text-gray-300 px-6 sm:px-12 py-8 font-[Blizzard]">
+  <!-- Top Links + Language -->
+  <div class="flex flex-col sm:flex-row sm:justify-between items-center sm:items-center gap-4 mb-4">
+    <div class="flex flex-wrap gap-4 text-sm font-semibold ">
+      <a href="#" class="rounded-sm p-4 hover:bg-[#2b2b2b] hover:text-white transition">Careers</a>
+      <a href="./about.html" class="rounded-sm p-4 hover:bg-[#2b2b2b] hover:text-white transition">About</a>
+      <a href="#" class="rounded-sm p-4 hover:bg-[#2b2b2b] hover:text-white transition">Support</a>
+      <a href="#" class="rounded-sm p-4 hover:bg-[#2b2b2b] hover:text-white transition">Contact Us</a>
+      <a href="#" class="rounded-sm p-4 hover:bg-[#2b2b2b] hover:text-white transition">Press</a>
+      <a href="#" class="rounded-sm p-4 hover:bg-[#2b2b2b] hover:text-white transition">API</a>
+    </div>
+    <!-- Language Selector -->
+    <div>
+      <select class="bg-[#0b0d12] text-gray-300 border border-gray-600 rounded px-2 py-1 text-sm">
+        <option>English (US)</option>
+        <option>Español</option>
+        <option>Français</option>
+        <option>Deutsch</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Thin Divider -->
+  <div class="border-t border-gray-700 mb-4"></div>
+
+  <!-- Bottom Row: Icons + Copy -->
+  <div class="flex flex-col sm:flex-row items-center justify-between text-gray-400 text-xs gap-4 sm:gap-0">
+    <!-- Left Icon -->
+    <div class=" flex items-center gap-2">
+      <img  src="./src/svg/battlenet.svg" alt="Left Icon" class="w-50 mt-8">
+    </div>
+
+    <!-- Center Text -->
+    <div class="text-center sm:text-center">
+      <p>©2025 Blizzard Entertainment, Inc.</p>
+      <p>All <span class="hover:text-amber-50 underline">trademarks</span> referenced herein are the properties of their respective owners.</p>
+    </div>
+
+    <!-- Right Social Icons -->
+    <div class=" flex items-center gap-4">
+      <a href="#"><img src="./src/svg/twiter.svg" alt="Telegram" class=" w-8 bg-stone-800 rounded-full hover:bg-stone-700"></a>
+      <a href="#"><img src="./src/svg/facebook.svg" alt="Instagram" class="w-8 bg-stone-800 rounded-full hover:bg-stone-700"></a>
+      <a href="#"><img src="./src/svg/insta.svg" alt="Facebook" class="w-8 bg-stone-800 rounded-full hover:bg-stone-700"></a>
+    </div>
+
+    
+  </div>
+  <div class="flex flex-col sm:flex-row sm:justify-center items-center sm:items-center gap-4 mb-4">
+    <div class="flex flex-wrap gap-4 text-sm ">
+     <a href="#" class=" hover:text-white transition">Privecy</a>
+      <a href="#" class=" hover:text-white transition">Legal</a>
+      <a href="#" class=" hover:text-white transition">Terms</a>
+      <a href="#" class=" hover:text-white transition">Cookie Policy</a>
+      <a href="#" class=" hover:text-white transition">Cookie Setting</a>
+      
+    </div>
+    
+    </div>
+   <div class="w-20 flex justify-left mt-14 gap-4">
+     <img src="./src/image/1.1.png" alt="">
+    <img src="./src/image/2.2.png" alt="">
+   </div>
+</footer>
+
+
+ <!-- فوتر -->
+
+
+
+    <script src="./node_modules/swiper/swiper-bundle.min.js"></script>
+
+    <script>
+      const swiper = new Swiper(".mySwiper", {
+        loop: true,
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+      });
+    </script>
+
+    <script type="module" src="./src/js/main.js"></script>
+
+    <script>
+      // Safe mobile menu toggle: wait for DOM, check elements, update aria and support Esc
+      document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  const closeBtn = document.getElementById("mobile-menu-close");
+        if (!btn || !menu) {
+          console.warn("mobile-menu: missing button or menu element", {
+            btn,
+            menu,
+          });
+          return;
+        }
+
+        btn.addEventListener("click", () => {
+          const expanded = btn.getAttribute("aria-expanded") === "true";
+          const willOpen = !expanded;
+          btn.setAttribute("aria-expanded", String(willOpen));
+          menu.classList.toggle("hidden");
+
+          // hide top/mobile searches while the menu is open
+          const topSearch = document.getElementById("mobile-top-search");
+          const menuSearch = document.getElementById("mobile-menu-search");
+          if (willOpen) {
+            topSearch && topSearch.classList.add("hidden");
+            menuSearch && menuSearch.classList.add("hidden");
+          } else {
+            topSearch && topSearch.classList.remove("hidden");
+            menuSearch && menuSearch.classList.remove("hidden");
+          }
+
+          if (!menu.classList.contains("hidden")) {
+            // move focus into menu for keyboard users
+            const firstFocusable = menu.querySelector(
+              "a, button, input, [tabindex]:not([tabindex='-1'])"
+            );
+            firstFocusable && firstFocusable.focus();
+          }
+        });
+
+        // Close button inside the mobile menu (top-right ×)
+        if (closeBtn) {
+          closeBtn.addEventListener("click", () => {
+            menu.classList.add("hidden");
+            btn.setAttribute("aria-expanded", "false");
+
+            // restore top/menu searches when closing
+            const topSearch = document.getElementById("mobile-top-search");
+            const menuSearch = document.getElementById("mobile-menu-search");
+            topSearch && topSearch.classList.remove("hidden");
+            menuSearch && menuSearch.classList.remove("hidden");
+
+            // return focus to the hamburger button
+            btn.focus();
+          });
+
+          // Allow Enter/Space to activate the close button for keyboard users
+          closeBtn.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              closeBtn.click();
+            }
+          });
+        }
+
+        // Close on Escape — close menu and mobile account panel when present
+        const accountBtn = document.getElementById("account-btn");
+        const accountPanel = document.getElementById("mobile-account-panel");
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if (!menu.classList.contains("hidden")) {
+              menu.classList.add("hidden");
+              btn.setAttribute("aria-expanded", "false");
+              btn.focus();
+            }
+            if (accountPanel && !accountPanel.classList.contains("hidden")) {
+              accountPanel.classList.add("hidden");
+              accountBtn && accountBtn.setAttribute("aria-expanded", "false");
+            }
+          }
+        });
+
+        // Mobile category toggles: collapse/expand sublists inside the hamburger menu
+        const catToggles = menu.querySelectorAll(".mobile-cat-toggle");
+        catToggles.forEach((toggle) => {
+          const container = toggle.parentElement;
+          const sub = container ? container.querySelector("ul") : null;
+
+          // keyboard + mouse support
+          toggle.addEventListener("click", () => {
+            const expanded = toggle.getAttribute("aria-expanded") === "true";
+            toggle.setAttribute("aria-expanded", String(!expanded));
+            if (sub) sub.classList.toggle("hidden");
+            const arrow = toggle.querySelector("img.ml-auto");
+            if (arrow) arrow.classList.toggle("rotate-180");
+          });
+
+          toggle.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggle.click();
+            }
+          });
+        });
+
+        // Mobile account button: toggle the mobile account panel (uses same sizes as desktop)
+        if (accountBtn && accountPanel) {
+          accountBtn.setAttribute('aria-expanded', String(!accountPanel.classList.contains('hidden')));
+          accountBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = !accountPanel.classList.contains('hidden');
+            if (isOpen) {
+              accountPanel.classList.add('hidden');
+              accountBtn.setAttribute('aria-expanded', 'false');
+            } else {
+              accountPanel.classList.remove('hidden');
+              accountBtn.setAttribute('aria-expanded', 'true');
+              // move focus into the panel
+              const first = accountPanel.querySelector('button, a, [tabindex]:not([tabindex="-1"])');
+              first && first.focus();
+            }
+          });
+
+          // Close account panel when clicking outside
+          document.addEventListener('click', (ev) => {
+            if (!accountPanel.classList.contains('hidden')) {
+              if (!accountPanel.contains(ev.target) && !accountBtn.contains(ev.target)) {
+                accountPanel.classList.add('hidden');
+                accountBtn.setAttribute('aria-expanded', 'false');
+              }
+            }
+          });
+
+          // Account panel close button (top-right)
+          const accountClose = document.getElementById('mobile-account-close');
+          if (accountClose) {
+            accountClose.addEventListener('click', () => {
+              accountPanel.classList.add('hidden');
+              accountBtn && accountBtn.setAttribute('aria-expanded', 'false');
+              accountBtn && accountBtn.focus();
+            });
+
+            accountClose.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                accountClose.click();
+              }
+            });
+          }
+        }
+      });
+    </script>
+    <script>
+      // Runtime fix: update any image src that uses "./image/..." to "./public/image/..."
+      // This avoids missing images if some paths weren't updated in the HTML.
+      document.addEventListener('DOMContentLoaded', () => {
+        try {
+          const imgs = Array.from(document.querySelectorAll('img'));
+          imgs.forEach(img => {
+            const s = img.getAttribute('src');
+            if (s && s.startsWith('./image/')) {
+              img.setAttribute('src', s.replace('./image/', './public/image/'));
+            }
+          });
+        } catch (e) {
+          console.warn('image path fixer failed', e);
+        }
+      });
+    </script>
+    <!-- script search -->
+  </body>
+</html>

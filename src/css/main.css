@@ -1,0 +1,12 @@
+.swiper-pagination-bullet {
+  width: 20px;
+  height: 20px;
+  background-color: rgb(211, 85, 85);
+  opacity: 1;
+  margin: 0 6px;
+  border-radius: 50%;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: rgb(25, 130, 89);
+}
